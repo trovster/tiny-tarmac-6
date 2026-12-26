@@ -10,5 +10,6 @@ test('icons, logo and social card exist', () => {
 })
 test('one background colour everywhere', () => {
   const bg = '#3a1f2b'
-  for (const f of ['index.html', 'public/site.webmanifest', 'scripts/startup-images.py', 'scripts/artwork.mjs']) assert.ok(read(f).toLowerCase().includes(bg.slice(1)) || read(f).toLowerCase().includes(bg.slice(1).match(/../g).map((h) => '0x' + h).join(', ')), f)
+  for (const f of ['index.html', 'public/site.webmanifest', 'scripts/startup-images.py']) assert.ok(read(f).toLowerCase().includes(bg.slice(1)) || read(f).toLowerCase().includes(bg.slice(1).match(/../g).map((h) => '0x' + h).join(', ')), f)
+  assert.ok(read('scripts/artwork.mjs').includes("const BG = '#26272d'"), 'the icons are on the colour that every Tiny Tarmac shares')
 })

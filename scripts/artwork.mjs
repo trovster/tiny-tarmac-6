@@ -10,7 +10,7 @@ import { ICON, LOGO } from '../src/ui/logo.ts'
 const ROOT = resolve(import.meta.dirname, '..')
 const URL_ = process.argv[2] ?? process.env.ARTWORK_URL ?? 'http://127.0.0.1:5173/'
 const OUT = join(ROOT, 'public/assets')
-const BG = '#3a1f2b'
+const BG = '#26272d' // the same in every Tiny Tarmac: only the number changes
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
 const BIN = [process.env.CHROME_BIN, ...(existsSync(cache) ? readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell-')).map(d => join(cache, d, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')) : []), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && existsSync(p))
 if (!BIN) throw new Error('No Chrome found: set CHROME_BIN')
