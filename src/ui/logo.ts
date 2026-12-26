@@ -1,4 +1,8 @@
-const BAGS = `<g transform="rotate(-6 80 100)"><path fill="#e5372e" d="M20 70L80 6l60 64z"/><path fill="#fff" d="M50 70L80 6l-6 64zM90 70l-10-64 14 0 22 64z" stroke="none"/><path fill="none" d="M80 6V-18"/><path fill="#ffbe3d" d="M80-18l22 8-22 8z"/><rect x="20" y="70" width="120" height="48" rx="5" fill="#e5372e"/><path fill="#fff" stroke="none" d="M20 70h20v48H20zM60 70h20v48H60zM100 70h20v48h-20z"/><circle cx="148" cy="96" r="22" fill="#3b86d8"/></g>`
+/** A stripe of the tent, roof and wall: 0 to 6, so that it is red at both ends. */
+const stripe = (i: number) => `M${10 + i * 136 / 7} 64L78 2L${10 + (i + 1) * 136 / 7} 64zM${20 + i * 116 / 7} 64h${116 / 7}v54h${-116 / 7}z`
+/** A big top standing on the truck's bed. The stripes go down first, then one unbroken outline goes over the top of them. */
+const TENT = `<g transform="translate(-4)"><g stroke="none"><path fill="#fff" d="M20 64h116v54H20zM10 64 78 2l68 62z"/><path fill="#e5372e" d="${[0, 2, 4, 6].map(i => stripe(i)).join('')}"/></g>
+    <path fill="#ffbe3d" d="M78 2v-26l25 9-25 9"/><path fill="none" d="M20 64v54h116V64M10 64 78 2l68 62z"/></g>`
 const FONT = 'font-family="Barlow, sans-serif" font-weight="900" font-style="italic"'
 /** The truck seen from the side, about 250 × 175, wheels on y = 175. */
 const truck = (load: string) => `
@@ -10,12 +14,12 @@ const truck = (load: string) => `
     <circle cx="48" cy="148" r="24" fill="#2f3138"/><circle cx="196" cy="148" r="24" fill="#2f3138"/><circle cx="48" cy="148" r="8" fill="#f3ead6"/><circle cx="196" cy="148" r="8" fill="#f3ead6"/>
   </g>`
 const GLYPH = `x="912" y="196" text-anchor="middle" ${FONT} font-size="150" stroke-linejoin="round"`
-/** The 6, and the white border that goes behind it. */
-const THREE = `<text ${GLYPH} fill="#ff6b5b" stroke="#3a1f2b" stroke-width="16" paint-order="stroke">6</text>`
+/** The yellow 6, its outline just thick enough to fill the hole, and the white border that goes behind it. */
+const SIX = `<text ${GLYPH} fill="#ffbe3d" stroke="#3a1f2b" stroke-width="19" paint-order="stroke">6</text>`
 const BORDER = `<text ${GLYPH} fill="#fff" stroke="#fff" stroke-width="50">6</text>`
-/** The app icons: the truck carrying the 3, about 250 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it. */
-export const ICON = truck(`<g transform="translate(-722 -75) scale(.88)">${BORDER}${THREE}</g>`)
-/** The title lockup: road-sign slabs, the truck, and a yellow 3. All but the 3, the suitcases and the tagline is where Tiny Tarmac's logo has it. */
+/** The app icons: the truck carrying the 6, about 250 × 196, from y = -20: the truck is where Tiny Tarmac's icon has it. */
+export const ICON = truck(`<g transform="translate(-722 -75) scale(.88)">${BORDER}${SIX}</g>`)
+/** The title lockup: road-sign slabs, the truck, and a yellow 6. All but the 6, the tent and the tagline is where Tiny Tarmac's logo has it. */
 export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 540" role="img" aria-label="Tiny Tarmac 6">
   <g transform="rotate(-3 500 250)">
     <g fill="#fff" stroke="#fff" stroke-width="34" stroke-linejoin="round"><path d="M78 66h432l-22 146H56zM52 200h922l-34 224H18z"/><g transform="translate(560 27)"><path d="M2 40 30-12h70l54 50 50-2 46 66v60H4z"/></g>${BORDER}</g>
@@ -26,7 +30,7 @@ export const LOGO = `<svg class="logo-art" viewBox="0 -20 1000 540" role="img" a
       <text x="92" y="190" font-size="156" fill="#ffbe3d" textLength="372" lengthAdjust="spacingAndGlyphs">TINY</text>
       <text x="58" y="364" font-size="216" fill="#fff" textLength="872" lengthAdjust="spacingAndGlyphs">TARMAC</text>
     </g>
-    <g transform="translate(562 26)">${truck(BAGS)}</g>
-    ${THREE}
-    <text x="500" y="488" text-anchor="middle" ${FONT} font-size="38" fill="#fff" stroke="#3a1f2b" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Trouble at the big top.</text>
+    <g transform="translate(562 26)">${truck(TENT)}</g>
+    ${SIX}
+    <text x="500" y="488" text-anchor="middle" ${FONT} font-size="45" fill="#fff" stroke="#3a1f2b" stroke-width="14" stroke-linejoin="round" paint-order="stroke">Trouble at the big top.</text>
   </g></svg>`
