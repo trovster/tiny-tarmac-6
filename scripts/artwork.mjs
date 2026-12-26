@@ -10,7 +10,7 @@ import { ICON, LOGO } from '../src/ui/logo.ts'
 const ROOT = resolve(import.meta.dirname, '..')
 const URL_ = process.argv[2] ?? process.env.ARTWORK_URL ?? 'http://127.0.0.1:5173/'
 const OUT = join(ROOT, 'public/assets')
-const BG = '#26272d' // the same in every Tiny Tarmac: only the number changes
+const BG = '#26272d' // the same in every Tiny Tarmac
 const cache = join(homedir(), 'Library/Caches/ms-playwright')
 const BIN = [process.env.CHROME_BIN, ...(existsSync(cache) ? readdirSync(cache).filter(d => d.startsWith('chromium_headless_shell-')).map(d => join(cache, d, 'chrome-headless-shell-mac-arm64/chrome-headless-shell')) : []), '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(p => p && existsSync(p))
 if (!BIN) throw new Error('No Chrome found: set CHROME_BIN')
@@ -51,9 +51,9 @@ await send('Runtime.enable'); await send('Page.enable')
 
 const face = `@font-face{font-family:Barlow;font-weight:900;font-style:italic;src:url(data:font/woff2;base64,${readFileSync(join(ROOT, 'node_modules/@fontsource/barlow/files/barlow-latin-900-italic.woff2')).toString('base64')})}`
 
-// 1. Icons: the truck carrying the 6, on the brand background, square and full-bleed (iOS and Android apply their own corner masks).
+// 1. Icons: the loaded truck, on the brand background, square and full-bleed (iOS and Android apply their own corner masks).
 for (const [file, size, fill] of [['favicon-32', 32, 0.94], ['apple-touch-icon', 180, 0.76], ['icon-192', 192, 0.76], ['icon-512', 512, 0.76]]) {
-  await page(`<style>${face}</style><body style="margin:0;background:${BG};display:grid;place-items:center;height:100vh"><svg style="width:${fill * 100}%" viewBox="0 -20 256 196">${ICON}</svg>`, size, size)
+  await page(`<style>${face}</style><body style="margin:0;background:${BG};display:grid;place-items:center;height:100vh"><svg style="width:${fill * 100}%;overflow:visible" viewBox="0 -20 256 196">${ICON}</svg>`, size, size)
   await sleep(200) // the font
   await shot(`ui/${file}.png`)
 }
