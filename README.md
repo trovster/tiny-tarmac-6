@@ -5,6 +5,8 @@
 > **Trouble at the big top.**
 
 [![Play Tiny Tarmac 6](play-the-game.svg)](https://tiny-tarmac-6.games.trovster.com)
+<br>
+[Find out more](https://games.trovster.com/tiny-tarmac-6/)
 
 The show must go on. Clowns to the left, cannon to the right. Return the escaped animals to their cages, one at a time: a lion, a heavy and slow elephant and a giraffe that sticks out of the top and wobbles.
 
