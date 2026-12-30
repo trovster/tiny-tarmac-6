@@ -6,7 +6,7 @@
 
 [![Play Tiny Tarmac: At the Circus](play-the-game.svg)](https://tiny-tarmac-circus.games.trovster.com)
 <br>
-[Find out more](https://games.trovster.com/tiny-tarmac-circus/)
+[Find out more](https://games.trovster.com/tiny-tarmac/circus/)
 
 The show must go on. Clowns to the left, cannon to the right. Return the escaped animals to their cages, one at a time: a lion, a heavy and slow elephant and a giraffe that sticks out of the top and wobbles.
 
